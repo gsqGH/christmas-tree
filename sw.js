@@ -1,7 +1,7 @@
 // GitHub Pages projects share an origin; keep this site's caches within its scope.
 const PREFIX='noel:'+self.registration.scope+':';
-const CACHE=PREFIX+'1.10.0-web.2';
-const SHELL=['./','./index.html','./app.js?v=1.10.0','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./merry.mp3','./newyear.mp3','./tannenbaum.mp3'];
+const CACHE=PREFIX+'1.11.0-web.2';
+const SHELL=['./','./index.html','./app.js?v=1.11.0','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./merry.mp3','./newyear.mp3','./tannenbaum.mp3'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

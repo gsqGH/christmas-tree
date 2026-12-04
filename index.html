@@ -30,8 +30,11 @@
 .feedback .ceremony-progress>div{margin:5px auto 0}
 .mode-dock{bottom:85px}
 .gift-dismiss-hint{color:#93a9a3;font-size:10px;line-height:1.6;margin:16px 0 0}
+.effect-dock{display:grid;grid-template-columns:repeat(2,max-content)}
+#hide-ui{grid-column:1/-1}
+.immersive #hand-cursor,.immersive #gift-tooltip{opacity:0;pointer-events:none}
 @media(max-width:1100px){.footer>span{display:none}.swatches{gap:14px}}
-@media(max-width:760px){.mode-dock{bottom:85px}.effect-dock{bottom:138px}.palette{bottom:204px}.gesture-panel,.gesture-panel:has(.camera-preview:not([hidden])){bottom:193px}.feedback{bottom:9px;height:62px}.footer{display:none}.theme-auto{padding:8px 6px;font-size:9px}.swatches{gap:12px}}
+@media(max-width:760px){.mode-dock{bottom:85px}.effect-dock{bottom:138px}.palette{bottom:257px}.gesture-panel,.gesture-panel:has(.camera-preview:not([hidden])){bottom:246px}.feedback{bottom:9px;height:62px}.footer{display:none}.theme-auto{padding:8px 6px;font-size:9px}.swatches{gap:12px}}
 .iphone-edition .install-ios{display:block;position:fixed;left:48px;top:105px;background:none;color:#9baba4;font-size:10px;min-height:44px;z-index:5}
 @media(max-width:760px){
   .iphone-edition .masthead{top:calc(env(safe-area-inset-top) + 12px);left:18px;right:18px;gap:8px}
@@ -52,15 +55,15 @@
   .iphone-edition .mode-dock button{min-height:44px;padding:9px 12px;font-size:10px}
   .iphone-edition .effect-dock{bottom:calc(env(safe-area-inset-bottom) + 144px);gap:9px}
   .iphone-edition .effect-dock button{min-height:44px;min-width:138px;padding:10px 12px}
-  .iphone-edition .palette{left:18px;bottom:calc(env(safe-area-inset-bottom) + 201px)}
+  .iphone-edition .palette{left:18px;bottom:calc(env(safe-area-inset-bottom) + 254px)}
   .iphone-edition .palette .section-label{margin:0 0 4px;font-size:0}
   .iphone-edition .palette .section-label span{display:block;font-size:9px;letter-spacing:1px;margin:0 0 0 9px}
   .iphone-edition .swatches{gap:0}
   .iphone-edition .swatch{width:40px;height:44px;border-radius:0;background:radial-gradient(circle,var(--swatch) 0 5px,transparent 6px)}
   .iphone-edition .swatch::after{inset:12px 10px}
-  .iphone-edition .mobile-gesture-toggle{display:block;position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 206px);min-height:44px;padding:9px 13px;background:#142126dd;border:1px solid var(--line);border-radius:24px;color:#dac59e;font-size:10px;z-index:8}
+  .iphone-edition .mobile-gesture-toggle{display:block;position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 259px);min-height:44px;padding:9px 13px;background:#142126dd;border:1px solid var(--line);border-radius:24px;color:#dac59e;font-size:10px;z-index:8}
   .iphone-edition .mobile-gesture-toggle[aria-expanded=true]{background:#31423d;border-color:#c6b17d}
-  .iphone-edition .gesture-panel,.iphone-edition .gesture-panel:has(.camera-preview:not([hidden])){display:none;right:18px;left:auto;bottom:calc(env(safe-area-inset-bottom) + 260px);width:280px;max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 340px);padding:15px;background:#101e24f5;z-index:7;overflow:auto}
+  .iphone-edition .gesture-panel,.iphone-edition .gesture-panel:has(.camera-preview:not([hidden])){display:none;right:18px;left:auto;bottom:calc(env(safe-area-inset-bottom) + 313px);width:280px;max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 393px);padding:15px;background:#101e24f5;z-index:7;overflow:auto}
   .iphone-edition.camera-panel-open .gesture-panel,.iphone-edition.camera-panel-open .gesture-panel:has(.camera-preview:not([hidden])){display:block}
   .iphone-edition .panel-copy{display:block;font-size:10px;margin:3px 0 10px}
   .iphone-edition .camera-preview{width:176px;max-width:100%;margin:0 auto 10px}
@@ -102,7 +105,7 @@
 @media(max-width:760px){.iphone-edition .theme-auto{min-height:44px;padding:6px}.iphone-edition .footer{display:none}}
 @media(orientation:landscape) and (max-height:500px){.iphone-edition .palette,.iphone-edition .effect-dock{bottom:130px}.iphone-edition .feedback{height:48px}}
 </style>
-<meta name="noel-release" content="1.10.0-pages.1"></head>
+<meta name="noel-release" content="1.11.0-pages.1"></head>
 <body class="iphone-edition">
   <audio id="music-audio" autoplay loop preload="auto" playsinline src="./merry.mp3" aria-hidden="true"></audio>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -131,16 +134,16 @@
       <p class="panel-copy" id="camera-description">伸出手，与星光相遇。</p>
       <div class="camera-preview" id="camera-preview" hidden><video id="webcam" autoplay playsinline muted></video><canvas id="hand-overlay" width="320" height="240"></canvas><span id="gesture-status">等待你的手掌</span></div>
       <button class="camera-button" id="camera-toggle"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg><span>开启摄像头手势</span><span class="arrow">↗</span></button>
-      <div class="gesture-guide"><span><b>↔</b> 中下方左右移掌 · 2 倍旋转圣诞树</span><span><b>✧</b> 握拳后快速张开前推 · 星云散开</span><span><b>✊</b> 握拳 · 星云聚合成树</span><span><b>🤙</b> 星云中比 6 · 寻找礼物</span><span><b>⌁</b> 指尖捏合 · 拆礼物</span><span><b>♡</b> 指尖张开前推 · 收起礼物</span><span><b>☝</b> 其余手指握拢，只伸食指朝上 · 点灯仪式</span><span><b>❄</b> 上方抖掌 · 漫天飘雪</span><span><b>✌</b> 比耶 · 切换音乐</span></div>
+      <div class="gesture-guide"><span><b>↔</b> 中下方左右移掌 · 2 倍旋转圣诞树</span><span><b>✧</b> 握拳后快速张开前推 · 星云散开</span><span><b>✊</b> 握拳 · 星云聚合成树</span><span><b>🤙</b> 星云中比 6 · 寻找礼物</span><span><b>⌁</b> 指尖捏合 · 拆礼物</span><span><b>♡</b> 指尖张开前推 · 收起礼物</span><span><b>☝</b> 只伸食指朝上，保持约半秒 · 点灯仪式</span><span><b>👍</b> 比赞保持约半秒 · 切换沉浸模式</span><span><b>❄</b> 上方抖掌 · 漫天飘雪</span><span><b>✌</b> 比耶 · 切换音乐</span></div>
       <p class="privacy-note"><span>◈</span> 画面仅在本机处理，不上传</p>
     </aside>
   </main>
   <div class="scene-caption interface"><span id="scene-number">01 / 03</span><span class="caption-line"></span><span id="scene-name">THE WISHING TREE</span></div>
-  <div class="effect-dock interface" aria-label="节日魔法"><button id="lighting-button" title="其余手指握拢，只伸食指朝上保持约半秒，或按 L">✧ <span>点灯仪式</span></button><button id="snow-button" title="上方抖掌，或按 S" aria-pressed="false">❄ <span>漫天飘雪</span></button></div>
+  <div class="effect-dock interface" aria-label="节日魔法"><button id="lighting-button" title="其余手指握拢，只伸食指朝上保持约半秒，或按 L">✧ <span>点灯仪式</span></button><button id="snow-button" title="上方抖掌，或按 S" aria-pressed="false">❄ <span>漫天飘雪</span></button><button id="hide-ui" title="比赞保持约半秒，或按 H，切换沉浸模式" aria-pressed="false">⛶ <span>沉浸模式</span></button></div>
   <nav class="mode-dock interface" aria-label="场景模式"><button data-mode="tree" class="active" aria-pressed="true"><span>♧</span> 星愿圣诞树</button><button data-mode="nebula" aria-pressed="false"><span>✧</span> 星云漫游</button><button data-mode="gifts" aria-pressed="false"><span>◇</span> 寻找礼物 <small>10</small></button></nav>
   <div class="feedback interface"><div id="ceremony-progress" class="ceremony-progress" hidden><span></span><div><i></i></div></div><div id="toast" role="status" aria-live="polite"></div></div>
-  <footer class="footer interface"><span>拖动旋转 <i>·</i> 滚轮缩放 <i>·</i> 点击礼物</span><button id="hide-ui" title="沉浸模式 · H">沉浸模式 <span>↗</span></button></footer>
-  <button id="show-ui" class="show-ui" hidden>显示界面 · H</button>
+  <footer class="footer interface"><span>拖动旋转 <i>·</i> 滚轮缩放 <i>·</i> 点击礼物</span></footer>
+  <button id="show-ui" class="show-ui" title="也可放下手后再次比赞退出" hidden>退出沉浸 · H</button>
   <button id="mobile-gesture-toggle" class="mobile-gesture-toggle interface" aria-expanded="false" aria-controls="gesture-panel">✋ 摄像头手势</button>
   <button id="install-ios" class="install-ios interface">添加到主屏幕 ↗</button>
   <div id="hand-cursor" hidden><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="motion-ring" cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="3"/></svg><span>捏合拆开</span></div>
@@ -149,6 +152,6 @@
   <dialog id="error-dialog"><div class="error-content"><h2>这片星光需要 WebGL 2</h2><p>请用最新版 Safari、Chrome 或 Edge 打开，或开启浏览器的硬件加速后重试。</p></div></dialog>
   <div id="loading"><span class="loading-star">✧</span><p>正在点亮你的圣诞星空</p><small>Gathering a little stardust…</small></div>
   <script>window.__NOEL_ASSETS={"baseUrl":"./","music":{"merry":"./merry.mp3","newyear":"./newyear.mp3","tannenbaum":"./tannenbaum.mp3"}};</script>
-  <script src="./app.js?v=1.10.0" defer></script>
+  <script src="./app.js?v=1.11.0" defer></script>
 </body>
 </html>
