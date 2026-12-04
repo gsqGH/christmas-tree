@@ -65,7 +65,7 @@
   .iphone-edition .panel-copy{display:block;font-size:10px;margin:3px 0 10px}
   .iphone-edition .camera-preview{width:176px;max-width:100%;margin:0 auto 10px}
   .iphone-edition .camera-button{min-height:44px;font-size:11px}
-  .iphone-edition .gesture-guide{display:grid;grid-template-columns:1fr 1fr;gap:9px 3px;font-size:8px;margin-top:13px;letter-spacing:0}
+  .iphone-edition .gesture-guide{display:grid;grid-template-columns:1fr;gap:8px;font-size:10px;line-height:1.6;margin-top:13px;letter-spacing:0}
   .iphone-edition .gesture-guide b{width:16px}
   .iphone-edition .privacy-note{display:block;font-size:9px}
   .iphone-edition .footer{bottom:calc(env(safe-area-inset-bottom) + 1px);left:20px;right:20px;font-size:8px;height:32px}
@@ -102,7 +102,7 @@
 @media(max-width:760px){.iphone-edition .theme-auto{min-height:44px;padding:6px}.iphone-edition .footer{display:none}}
 @media(orientation:landscape) and (max-height:500px){.iphone-edition .palette,.iphone-edition .effect-dock{bottom:130px}.iphone-edition .feedback{height:48px}}
 </style>
-<meta name="noel-release" content="1.5.0-pages.1"></head>
+<meta name="noel-release" content="1.6.0-pages.1"></head>
 <body class="iphone-edition">
   <audio id="music-audio" autoplay loop preload="auto" playsinline src="./merry.mp3" aria-hidden="true"></audio>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -131,12 +131,12 @@
       <p class="panel-copy" id="camera-description">伸出手，与星光相遇。</p>
       <div class="camera-preview" id="camera-preview" hidden><video id="webcam" autoplay playsinline muted></video><canvas id="hand-overlay" width="320" height="240"></canvas><span id="gesture-status">等待你的手掌</span></div>
       <button class="camera-button" id="camera-toggle"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg><span>开启摄像头手势</span><span class="arrow">↗</span></button>
-      <div class="gesture-guide"><span><b>↻</b> 食指顺逆画圈 · 同速旋转</span><span><b>↑</b> 掌心朝前向上挥 · 换色</span><span><b>✧</b> 五指张开前推 · 星云散开</span><span><b>✌</b> 比耶 · 切换音乐</span><span><b>⌁</b> 指尖捏合 · 拆礼物</span><span><b>♡</b> 指尖张开前推 · 收起卡片</span><span><b>✊</b> 握拳 · 聚合成树</span><span><b>♫</b> 打一次响指 · 螺旋点灯</span><span><b>❄</b> 上方抖掌 · 漫天飘雪</span></div>
+      <div class="gesture-guide"><span><b>↻</b> 食指朝上顺逆画圈 · 旋转圣诞树</span><span><b>✧</b> 五指张开前推 · 星云散开</span><span><b>✊</b> 握拳 · 星云聚合成树</span><span><b>↔</b> 星云中掌心翻至手背 · 寻找礼物</span><span><b>⌁</b> 指尖捏合 · 拆礼物</span><span><b>♡</b> 指尖张开前推 · 收起礼物</span><span><b>↓</b> 张掌从上向下压 · 点灯仪式</span><span><b>❄</b> 上方抖掌 · 漫天飘雪</span><span><b>✌</b> 比耶 · 切换音乐</span><span><b>↑</b> 掌心朝前向上挥 · 换色</span></div>
       <p class="privacy-note"><span>◈</span> 画面仅在本机处理，不上传</p>
     </aside>
   </main>
   <div class="scene-caption interface"><span id="scene-number">01 / 03</span><span class="caption-line"></span><span id="scene-name">THE WISHING TREE</span></div>
-  <div class="effect-dock interface" aria-label="节日魔法"><button id="lighting-button" title="打一次响指，或按 L">✧ <span>点灯仪式</span></button><button id="snow-button" title="上方抖掌，或按 S" aria-pressed="false">❄ <span>漫天飘雪</span></button></div>
+  <div class="effect-dock interface" aria-label="节日魔法"><button id="lighting-button" title="张开手掌从上向下压，或按 L">✧ <span>点灯仪式</span></button><button id="snow-button" title="上方抖掌，或按 S" aria-pressed="false">❄ <span>漫天飘雪</span></button></div>
   <nav class="mode-dock interface" aria-label="场景模式"><button data-mode="tree" class="active" aria-pressed="true"><span>♧</span> 星愿圣诞树</button><button data-mode="nebula" aria-pressed="false"><span>✧</span> 星云漫游</button><button data-mode="gifts" aria-pressed="false"><span>◇</span> 寻找礼物 <small>10</small></button></nav>
   <div class="feedback interface"><div id="ceremony-progress" class="ceremony-progress" hidden><span></span><div><i></i></div></div><div id="toast" role="status" aria-live="polite"></div></div>
   <footer class="footer interface"><span>拖动旋转 <i>·</i> 滚轮缩放 <i>·</i> 点击礼物</span><button id="hide-ui" title="沉浸模式 · H">沉浸模式 <span>↗</span></button></footer>
